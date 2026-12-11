@@ -1,0 +1,13 @@
+{
+  "url":"https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+  "username":"Admin",
+  "password":"admin123",
+  "firstName":"Bharati",
+  "middleName":"Kumari",
+  "lastName":"Katyal",
+  "employeeId":"5555",
+  "newUsername":"bharati5555",
+  "newPassword":"Test@12345",
+  "role":"ESS",
+  "status":"Enabled"
+}
