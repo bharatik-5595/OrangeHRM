@@ -8,7 +8,7 @@ export class RegisterPage {
     firstName: Locator;
     lastName: Locator;
     email: Locator;
-    password: Locator;
+    password: Locator
     confirmPassword: Locator;
     registerButton: Locator;
     successMessage: Locator;
