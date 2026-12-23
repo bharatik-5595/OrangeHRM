@@ -1,4 +1,4 @@
-import { Page } from "@playwright/test";
+import { Page, expect } from "@playwright/test";
 
 export class RecruitmentPage {
 
@@ -6,15 +6,37 @@ export class RecruitmentPage {
 
     async clickCandidates() {
 
-        await this.page.getByRole('link', {
-            name: 'Candidates'
-        }).click();
+        const candidates = this.page.getByRole('link', {
+            name: 'Candidates',
+            exact: true
+        });
+
+        await expect(candidates).toBeVisible({
+            timeout: 15000
+        });
+
+        await candidates.click();
+
+        await expect(this.page).toHaveURL(
+            /recruitment\/viewCandidates/
+        );
     }
 
     async clickVacancies() {
 
-        await this.page.getByRole('link', {
-            name: 'Vacancies'
-        }).click();
+        const vacancies = this.page.getByRole('link', {
+            name: 'Vacancies',
+            exact: true
+        });
+
+        await expect(vacancies).toBeVisible({
+            timeout: 15000
+        });
+
+        await vacancies.click();
+
+        await expect(this.page).toHaveURL(
+            /recruitment\/viewJobVacancy/
+        );
     }
 }

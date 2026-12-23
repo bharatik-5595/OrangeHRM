@@ -1,29 +1,56 @@
-import {Page, Locator} from "@playwright/test";
+import { Page, Locator, expect } from "@playwright/test";
+
 export class DashboardPage {
 
-page:Page;
-pim:Locator;
-admin:Locator;
-recruitment:Locator;
+    page: Page;
+    pim: Locator;
+    admin: Locator;
+    recruitment: Locator;
 
-constructor(page:Page){
+    constructor(page: Page) {
 
-this.page=page;
-this.pim=page.getByRole('link',{name:'PIM'});
-this.admin=page.getByRole('link',{name:'Admin'});
-this.recruitment=page.getByRole('link',{name:'Recruitment'});
-}
+        this.page = page;
 
-async clickPIM(){
-await this.pim.click();
-}
+        this.pim = page.getByRole('link', {
+            name: 'PIM',
+            exact: true
+        });
 
-async clickAdmin(){
-await this.admin.click();
-}
+        this.admin = page.getByRole('link', {
+            name: 'Admin',
+            exact: true
+        });
 
-async clickRecruitment(){
-await this.recruitment.click();
- 
-}
+        this.recruitment = page.getByRole('link', {
+            name: 'Recruitment',
+            exact: true
+        });
+    }
+
+    async clickPIM() {
+
+        await expect(this.pim).toBeVisible({
+            timeout: 10000
+        });
+
+        await this.pim.click();
+    }
+
+    async clickAdmin() {
+
+        await expect(this.admin).toBeVisible({
+            timeout: 10000
+        });
+
+        await this.admin.click();
+    }
+
+    async clickRecruitment() {
+
+        await expect(this.recruitment).toBeVisible({
+            timeout: 10000
+        });
+
+        await this.recruitment.click();
+    }
 }
