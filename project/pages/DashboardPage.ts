@@ -47,10 +47,17 @@ export class DashboardPage {
 
     async clickRecruitment() {
 
-        await expect(this.recruitment).toBeVisible({
-            timeout: 10000
-        });
+    await expect(this.recruitment).toBeVisible({
+        timeout: 15000
+    });
 
-        await this.recruitment.click();
-    }
+    await this.recruitment.click();
+
+    await expect(this.page).toHaveURL(
+        /recruitment\/(viewCandidates|viewRecruitmentModule)/,
+        { timeout: 15000 }
+    );
+
+    console.log("Recruitment URL:", this.page.url());
+}
 }

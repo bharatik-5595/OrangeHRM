@@ -13,67 +13,63 @@ export class CandidatePage {
         resume: string
     ) {
 
-        // Step 1: Check current page
+        // Step 1: Verify Candidates page URL
+        await expect(this.page).toHaveURL(
+            /recruitment\/viewCandidates/,
+            { timeout: 15000 }
+        );
+
         console.log("Current URL:", this.page.url());
 
-        // Step 2: Take screenshot before clicking Add
-        await this.page.screenshot({
-            path: "candidate-before-add.png",
-            fullPage: true
-        });
-
-        // Step 3: Locate Add button
+        // Step 2: Locate Add button
         const addButton = this.page.getByRole("button", {
-            name: "Add",
-            exact: true
+            name: /add/i
         });
 
-        // Step 4: Verify Add button
-        await expect(
-            addButton,
-            "Add button not found on Candidates page"
-        ).toBeVisible({
+        // Step 3: Wait for Add button
+        await expect(addButton).toBeVisible({
             timeout: 15000
         });
 
-        // Step 5: Click Add
+        // Step 4: Click Add
         await addButton.click();
 
-        // Step 6: Verify Add Candidate form
-        await expect(
-            this.page.getByRole("heading", {
-                name: "Add Candidate",
-                exact: true
-            })
-        ).toBeVisible({
+        // Step 5: Verify Add Candidate form is ready
+        const firstNameInput = this.page.locator(
+            "input[name='firstName']"
+        );
+
+        await expect(firstNameInput).toBeVisible({
             timeout: 15000
         });
 
-        // Step 7: Fill candidate details
-        await this.page.locator("input[name='firstName']")
-            .fill(firstName);
+        // Step 6: Fill candidate name
+        await firstNameInput.fill(firstName);
 
-        await this.page.locator("input[name='middleName']")
-            .fill(middleName);
+        await this.page.locator(
+            "input[name='middleName']"
+        ).fill(middleName);
 
-        await this.page.locator("input[name='lastName']")
-            .fill(lastName);
+        await this.page.locator(
+            "input[name='lastName']"
+        ).fill(lastName);
 
-        // Step 8: Fill email
+        // Step 7: Fill email
         await this.page.locator(
             "(//input[@placeholder='Type here'])[1]"
         ).fill(email);
 
-        // Step 9: Fill mobile number
+        // Step 8: Fill mobile
         await this.page.locator(
             "(//input[@placeholder='Type here'])[2]"
         ).fill(mobile);
 
-        // Step 10: Upload resume
-        await this.page.locator("input[type='file']")
-            .setInputFiles(resume);
+        // Step 9: Upload resume
+        await this.page.locator(
+            "input[type='file']"
+        ).setInputFiles(resume);
 
-        // Step 11: Save candidate
+        // Step 10: Save candidate
         const saveButton = this.page.getByRole("button", {
             name: "Save",
             exact: true
@@ -86,12 +82,31 @@ export class CandidatePage {
         console.log("Candidate Save button clicked");
     }
 
-    async verifyCandidate(candidateName: string) {
+  async verifyCandidate(candidateName: string) {
 
-        await expect(
-            this.page.getByText(candidateName, {
-                exact: false
-            })
-        ).toBeVisible();
-    }
+    // Step 1: Verify candidate details page
+    await expect(this.page).toHaveURL(
+        /recruitment\/addCandidate\/\d+/,
+        { timeout: 15000 }
+    );
+
+    // Step 2: Verify saved First Name field
+    const firstNameInput = this.page.locator(
+        "input[name='firstName']"
+    );
+
+    await expect(firstNameInput).toBeVisible({
+        timeout: 15000
+    });
+
+    await expect(firstNameInput).toHaveValue(
+        candidateName,
+        { timeout: 15000 }
+    );
+
+    console.log(
+        "Candidate verified successfully:",
+        candidateName
+    );
+}
 }
